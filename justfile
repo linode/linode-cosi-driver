@@ -165,6 +165,13 @@ chainsaw-lint:
 lint:
     golangci-lint run
 
+# Run yamllint on tracked YAML files.
+[group('Development')]
+yamllint:
+    #!/usr/bin/env bash
+    set -eo pipefail
+    git ls-files -z -- '*.yaml' '*.yml' | xargs -0 -r yamllint
+
 # Run golangci-lint linter and perform fixes.
 [group('Development')]
 lint-fix:
