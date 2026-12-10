@@ -60,6 +60,7 @@ jobs:
 
       - run: mise run lint-chart ${{ github.event.repository.default_branch }}
 
+
   kube-linters:
     runs-on: ubuntu-latest
     steps:
@@ -76,6 +77,7 @@ jobs:
 
       - name: Set up Mise
         uses: jdx/mise-action@3c2e0cf82a5b2e5249f0d3635a4d83d0ae861518 # v4.2.5
+      - run: mise run yamllint
 
       - run: |
           mise run lint-manifests
